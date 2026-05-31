@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{%block title %}Create Task | NexTask{% endblock %}
+
+{% block content %}
+<div class="profile-card auth-card">
+    <div class="auth-header">
+        <h2>Initialize New Task</h2>
+        <p class="auth-subtitle">Deploy a new work assignment node to your active corporate productivity pipeline tracking index.</p>
+    </div>
+
+    <form action="" method="post" class="auth-form-group">
+        {% csrf_token %}
+        
+        <div class="form-fields-wrapper">
+            {{ form.as_p }}
+        </div>
+        
+        <button type="submit" class="btn-profile-primary btn-auth-submit">Create Task Node</button>
+    </form>
+
+    <div class="auth-divider"></div>
+
+    <a href="{% url 'task:home' %}" class="btn-profile-secondary" style="display: block; text-align: center;">Back to Dashboard</a>
+</div>
+{% endblock %}

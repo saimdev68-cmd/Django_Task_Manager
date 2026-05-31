@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Profile | Detail{% endblock %}
+
+{% block content %}
+<div class="profile-card">
+    
+    {% if profile.profile_picture %}
+        <div class="profile-avatar-wrapper">
+            <img src="{{ profile.profile_picture.url }}" class="profile-avatar-node" alt="{{ profile.name }}'s Avatar">
+        </div>
+    {% endif %}
+
+    <div class="profile-info-group">
+        <div class="profile-info-row">
+            <span class="profile-info-label">Email Address</span>
+            <span class="profile-info-value">{{ profile.user.email }}</span>
+        </div>
+        
+        <div class="profile-info-row">
+            <span class="profile-info-label">Username</span>
+            <span class="profile-info-value">{{ profile.user.username }}</span>
+        </div>
+        
+        <div class="profile-info-row">
+            <span class="profile-info-label">Full Name</span>
+            <span class="profile-info-value">{{ profile.name|default:"Not specified" }}</span>
+        </div>
+    </div>
+
+    <div class="profile-actions-container">
+        <a href="{% url 'accounts:profile_edit' %}" class="btn-profile-primary">Edit Profile Details</a>
+        <a href="{% url "accounts:email_edit" %}" class="btn-profile-secondary">Update Email Address</a>
+        <a href="{% url "accounts:password_change" %}" class="btn-profile-secondary">Update Password</a>
+        
+        <form action="{% url 'accounts:logout' %}" method="post" class="profile-logout-form">
+            {% csrf_token %}
+            <button type="submit" class="btn-profile-logout">Sign Out of Account</button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

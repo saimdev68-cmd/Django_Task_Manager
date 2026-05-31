@@ -1,0 +1,372 @@
+/* ==========================================================================
+   Modern SaaS System Design Tokens
+   ========================================================================== */
+:root {
+    --bg-body: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --accent-focus: rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    
+    /* Strict Semantic Colors */
+    --clr-success: #15803d;
+    --clr-success-bg: #f0fdf4;
+    --clr-success-border: #bbf7d0;
+    
+    --clr-danger: #b91c1c;
+    --clr-danger-bg: #fef2f2;
+    --clr-danger-border: #fecaca;
+
+    --clr-info: #4338ca;
+    --clr-info-bg: #eff6ff;
+    --clr-info-border: #dbeafe;
+}
+
+/* ==========================================================================
+   Document Clean Reset
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem 1rem;
+}
+
+/* ==========================================================================
+   Reusable Unified Layout System (Responsive)
+   ========================================================================== */
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.auth-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+}
+
+/* Responsive adjustment for small-tablet sizes and up */
+@media (min-width: 480px) {
+    .auth-card {
+        padding: 3rem 2.5rem;
+    }
+}
+
+/* Typography elements */
+.auth-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth-title {
+    font-size: 1.625rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.auth-subtitle {
+    font-size: 0.925rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   Professional Notification Alerts System
+   ========================================================================== */
+.auth-alert-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+.auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    border: 1px solid transparent;
+}
+
+.alert-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.alert-message {
+    font-weight: 500;
+}
+
+/* Contextual Status Colors mapping */
+.auth-alert.alert-success {
+    background-color: var(--clr-success-bg);
+    border-color: var(--clr-success-border);
+    color: var(--clr-success);
+}
+
+.auth-alert.alert-danger, 
+.auth-alert.alert-error {
+    background-color: var(--clr-danger-bg);
+    border-color: var(--clr-danger-border);
+    color: var(--clr-danger);
+}
+
+.auth-alert.alert-info {
+    background-color: var(--clr-info-bg);
+    border-color: var(--clr-info-border);
+    color: var(--clr-info);
+}
+
+/* ==========================================================================
+   Form Input Elements & Inputs Wrappers
+   ========================================================================== */
+.auth-form {
+    display: block;
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    width: 100%;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.form-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+/* Direct targeted styling rules for raw Django input widgets */
+.form-group input, 
+.input-container input,
+.form-group select,
+.form-group textarea {
+    background-color: transparent;
+    border: 1px solid var(--border-color);
+    padding: 0 14px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.925rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    width: 100%;
+    display: block;
+    height: 44px;
+}
+
+.form-group input:focus,
+.input-container input:focus {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 3px var(--accent-focus);
+}
+
+/* Clearance allocation inside the box container specifically for password icon */
+.input-container input[type="password"],
+.input-container input[type="text"].password-visible {
+    padding-right: 44px;
+}
+
+/* Input Fields Error Boundaries */
+.form-group.has-error input {
+    border-color: var(--clr-danger);
+    background-color: #fffdfd;
+}
+
+.form-group.has-error input:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.field-error-msg {
+    color: var(--clr-danger);
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-top: 0.15rem;
+}
+
+.field-help-text {
+    color: var(--text-muted);
+    font-size: 0.775rem;
+    margin-top: 0.15rem;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   Layout Call-To-Action Controls
+   ========================================================================== */
+.btn-auth-action {
+    background: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.925rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-auth-action:hover {
+    opacity: 0.9;
+}
+
+.btn-auth-action:active {
+    transform: scale(0.995);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.75rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.auth-footer-link {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.15s ease;
+    margin-left: 0.25rem;
+}
+
+.auth-footer-link:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Password Visibility Layer Control Placement
+   ========================================================================== */
+.password-toggle {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    outline: none;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background-color 0.15s ease;
+    z-index: 2;
+}
+
+.password-toggle:hover {
+    background-color: #f1f5f9;
+}
+
+.auth-footer-form {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+}
+
+/* Forces the resend button to behave like a clean typographic hyperlink */
+.btn-footer-link-submit {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0 0 0 0.25rem;
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    text-decoration: none;
+    display: inline;
+    height: auto;
+    width: auto;
+    box-shadow: none;
+    transition: color 0.15s ease;
+}
+
+.btn-footer-link-submit:hover {
+    text-decoration: underline;
+    color: var(--text-muted);
+}
+
+.forgot-password-link {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.forgot-password-link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+/* --- Contextual Box Styling for the Info Note --- */
+.info-note-box {
+    background-color: var(--bg-body);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.info-note-box p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.btn-auth-action-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    line-height: var(--input-height, 44px); /* Vertical centering alignment fallback */
+    padding: 0 1rem;
+}

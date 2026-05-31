@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Profile | Update Settings{% endblock %}
+
+{% block content %}
+<div class="profile-card auth-card" style="max-width: 620px;">
+    
+    <div class="auth-header">
+        <h2>Account Settings</h2>
+        <p class="auth-subtitle">Manage your account credentials, edit public profile visibility, and upload assets.</p>
+    </div>
+
+    <form action="" method="post" enctype="multipart/form-data" class="auth-form-group" novalidate>
+        {% csrf_token %}
+
+        <div style="margin-bottom: 1.5rem;">
+            <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; color: var(--text-main); font-weight: 700;">User Credentials</h3>
+            
+            {% if user_form.non_field_errors %}
+                <div class="global-error-summary-box">
+                    {% for error in user_form.non_field_errors %}
+                        <p>⚠️ {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-fields-wrapper">
+                {% for field in user_form %}
+                    <p class="{% if field.errors %}has-field-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            {% for error in field.errors %}
+                                <span class="field-error-msg-node" style="color: var(--color-danger); font-size: 0.8rem; font-weight: 600; margin-top: 4px; display: block;">{{ error }}</span>
+                            {% endfor %}
+                        {% endif %}
+                        {% if field.help_text %}
+                            <span class="helptext">{{ field.help_text|safe }}</span>
+                        {% endif %}
+                    </p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div style="margin-bottom: 1rem;">
+            <h3 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; color: var(--text-main); font-weight: 700;">Profile Customization</h3>
+
+            {% if profile_form.non_field_errors %}
+                <div class="global-error-summary-box">
+                    {% for error in profile_form.non_field_errors %}
+                        <p>⚠️ {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="form-fields-wrapper">
+                {% for field in profile_form %}
+                    <p class="{% if field.errors %}has-field-error{% endif %}">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}
+                            {% for error in field.errors %}
+                                <span class="field-error-msg-node" style="color: var(--color-danger); font-size: 0.8rem; font-weight: 600; margin-top: 4px; display: block;">{{ error }}</span>
+                            {% endfor %}
+                        {% endif %}
+                        {% if field.help_text %}
+                            <span class="helptext">{{ field.help_text|safe }}</span>
+                        {% endif %}
+                    </p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="profile-actions-container" style="margin-top: 1rem;">
+            <button type="submit" class="btn-profile-primary">Save System Changes</button>
+            <a href="{% url 'accounts:profile_detail' %}" class="btn-profile-secondary">Cancel and Exit</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

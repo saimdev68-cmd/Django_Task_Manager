@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Account | Update Email{% endblock %}
+
+{% block content %}
+<div class="profile-card auth-card">
+    
+    <div class="auth-header">
+        <h2>Update Email Address</h2>
+        <p class="auth-subtitle">Change the primary email address used for secure logins and automated tracking notifications.</p>
+    </div>
+
+    <form action="" method="post" class="auth-form-group" novalidate>
+        {% csrf_token %}
+            
+        {% if form.non_field_errors %}
+            <div class="global-error-summary-box">
+                {% for error in form.non_field_errors %}
+                    <p>⚠️ {{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="form-fields-wrapper">
+            <p class="{% if form.email.errors %}has-field-error{% endif %}">
+                <label for="{{ form.email.id_for_label }}">New Email Address</label>
+                {{ form.email }}
+                
+                {% if form.email.errors %}
+                    {% for error in form.email.errors %}
+                        <span class="field-error-msg-node" style="color: var(--color-danger); font-size: 0.8rem; font-weight: 600; margin-top: 4px; display: block;">{{ error }}</span>
+                    {% endfor %}
+                {% endif %}
+                
+                {% if form.email.help_text %}
+                    <span class="helptext">{{ form.email.help_text|safe }}</span>
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="profile-actions-container" style="margin-top: 1.5rem;">
+            <button type="submit" class="btn-profile-primary">Update Email Node</button>
+            <a href="{% url 'accounts:profile_detail' %}" class="btn-profile-secondary">Cancel and Return</a>
+        </div>
+
+    </form>
+</div>
+{% endblock %}

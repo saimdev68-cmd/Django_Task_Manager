@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Verify OTP | NexTask{% endblock %}
+
+{% block content %}
+<div class="profile-card auth-card">
+    <div class="auth-header">
+        <h2>Security Verification</h2>
+        <p class="auth-subtitle">Please enter the security verification code sent to your email to authorize this change.</p>
+    </div>
+
+    <form action="" method="post" class="auth-form-group" novalidate>
+        {% csrf_token %}
+        
+        <div class="form-fields-wrapper">
+            {{ form.as_p }}
+        </div>
+        
+        <button type="submit" class="btn-profile-primary">Verify Identity</button>
+    </form>
+
+    <div class="auth-divider">
+        <span>Didn't receive the code?</span>
+    </div>
+
+    <form action="{% url 'accounts:email_otp_resend' %}" method="post" class="profile-logout-form">
+        {% csrf_token %}
+        <button type="submit" class="btn-profile-secondary" style="width: 100%;">Resend Verification Code</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | NexTask{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>Total Tasks</span>
+            <h2>{{ task_stats.total_tasks }}</h2>
+        </div>
+        <div class="stat-card" style="border-left: 4px solid var(--color-pending);">
+            <span>Pending</span>
+            <h2>{{ task_stats.pending_tasks }}</h2>
+        </div>
+        <div class="stat-card" style="border-left: 4px solid var(--color-success);">
+            <span>Completed</span>
+            <h2>{{ task_stats.completed_tasks }}</h2>
+        </div>
+        <div class="stat-card" style="border-left: 4px solid var(--color-danger);">
+            <span>Failed</span>
+            <h2>{{ task_stats.failed_tasks }}</h2>
+        </div>
+    </div>
+
+    <div class="chart-container">
+        <div class="section-header">
+            <h3>Comparison Chart</h3>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Last 7 Days Metrics</span>
+        </div>
+        <div style="position: relative; height: 340px; width: 100%;">
+            <canvas id="unifiedChart"></canvas>
+        </div>
+    </div>
+
+    <div>
+        <div class="section-header">
+            <h3>Recent Activity</h3>
+            <a href="{% url 'task:list' %}" class="btn-icon">View Overall</a>
+        </div>
+
+        {% for task in tasks|slice:"0:5" %}
+        <div class="task-card">
+            <div class="task-info">
+                <h4>{{ task.title }}</h4>
+                <div class="task-meta">
+                    <span>📅 {{ task.created_at|date:"M d, Y" }}</span>
+                    <span class="badge badge-{{ task.status }}">{{ task.status }}</span>
+                </div>
+            </div>
+            
+            <div class="task-actions">
+                <form action="{% url 'task:status' task.id %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    {% if task.status == "pending" %}
+                        <button type="submit" class="btn-icon">✅ Done</button> 
+                    {% endif %}
+                </form>
+                
+                <a href="{% url 'task:update' task.id %}" class="btn-icon">✏️</a>
+                
+                <form action="{% url 'task:delete' task.id %}" method='POST' style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-icon btn-del">🗑️</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p style="text-align: center; color: var(--text-muted); margin-top: 2rem;">No tasks found. Start by creating one!</p>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('unifiedChart').getContext('2d');
+    
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ chart_labels|safe }},
+            datasets: [
+                {
+                    label: 'Total Tasks',
+                    data: {{ total_data|safe }},
+                    backgroundColor: '#4338ca',
+                    borderRadius: 4
+                },
+                {
+                    label: 'Completed Tasks',
+                    data: {{ completed_data|safe }},
+                    backgroundColor: '#22c55e',
+                    borderRadius: 4
+                },
+                {
+                    label: 'Failed Tasks',
+                    data: {{ failed_data|safe }},
+                    backgroundColor: '#ef4444',
+                    borderRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                        boxWidth: 12,
+                        font: { size: 12, weight: '500', family: 'Plus Jakarta Sans' },
+                        color: '#0f172a'
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#e2e8f0' },
+                    ticks: { color: '#64748b' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#64748b' }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Task | NexTask{% endblock %}
+
+{% block content %}
+<div class="profile-card auth-card">
+    <div class="auth-header">
+        <h2>Modify Assignment</h2>
+        <p class="auth-subtitle">Update your parameters, change system status flags, or adjust timeline expectations.</p>
+    </div>
+
+    <form action="" method="post" class="auth-form-group">
+        {% csrf_token %}
+        
+        <div class="form-fields-wrapper">
+            {{ form.as_p }}
+        </div>
+        
+        <button type="submit" class="btn-profile-primary btn-auth-submit">Save Changes</button>
+    </form>
+
+    <div class="auth-divider"></div>
+
+    <a href="{% url 'task:home' %}" class="btn-profile-secondary" style="display: block; text-align: center;">Cancel and Return</a>
+</div>
+{% endblock %}

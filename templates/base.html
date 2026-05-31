@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NexTask{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'images/NexTaskLogo.jpg' %}" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="{% url 'task:home' %}" class="brand">
+            <img src="{% static 'images/NexTaskLogo.jpg' %}" width="32" height="32" alt="Logo">
+            <h1>NexTask</h1>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="{% url 'task:home' %}">Dashboard</a></li>
+            <li><a href="{% url 'task:list' %}">Overall</a></li>
+            <li><a href="{% url 'task:create' %}">Create New</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+
+        <div class="actions">
+            <form class="search-box" action="{% url "task:search" %}" method="get">
+                <input type="text" name="q" placeholder="Search tasks...">
+                <button type="submit">🔍</button>
+            </form>
+
+            <a href="{% url 'accounts:profile_detail' %}">
+                {% if user.profile.profile_picture %}
+                    <img src="{{ user.profile.profile_picture.url }}" class="profile-img" alt="Profile">
+                {% else %}
+                    <img src="{% static 'images/default.png' %}" class="profile-img" alt="Default Profile">
+                {% endif %}
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    {% if messages %}
+        <div class="messages-container" id="messages-container">
+            {% for message in messages %}
+                <div class="message-alert message-alert-default {% if message.tags %}message-{{ message.tags }}{% endif %}">
+                    <span class="message-text">{{ message }}</span>
+                    <button class="message-close" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-meta">
+            <p>&copy; 2026 NexTask Suite. Designed for premium corporate productivity.</p>
+        </div>
+        <ul class="footer-nav">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Support Hub</a></li>
+        </ul>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const messageContainer = document.getElementById('messages-container');
+        if (messageContainer) {
+            setTimeout(function() {
+                messageContainer.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+                messageContainer.style.opacity = "0";
+                messageContainer.style.transform = "translateY(-10px)";
+                setTimeout(function() {
+                    messageContainer.remove();
+                }, 600); // Removes element from DOM once fade out finishes
+            }, 5000); // 5000 milliseconds = 5 seconds
+        }
+    });
+</script>
+
+</body>
+</html>

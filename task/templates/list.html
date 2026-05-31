@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Overall | NexTask{% endblock %}
+
+{% block content %}
+<div class="workspace-container">
+    
+    <div class="toolbar-panel">
+        <div class="toolbar-section">
+            <div class="toolbar-label">Filter</div>
+            <div class="control-chips-group">
+                <a href="?{% if request.GET.q %}q={{ request.GET.q }}&{% endif %}{% if request.GET.sort %}sort={{ request.GET.sort }}{% endif %}" class="control-chip {% if not request.GET.filter %}active{% endif %}">All Tasks</a>
+                
+                <a href="?filter=pending{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="control-chip {% if request.GET.filter == 'pending' %}active{% endif %}">Pending</a>
+                
+                <a href="?filter=completed{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="control-chip {% if request.GET.filter == 'completed' %}active{% endif %}">Completed</a>
+                
+                <a href="?filter=failed{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="control-chip {% if request.GET.filter == 'failed' %}active{% endif %}">Failed</a>
+            </div>
+        </div>
+        
+        <div class="toolbar-section">
+            <div class="toolbar-label">Sort By</div>
+            <div class="control-chips-group">
+                <a href="?sort=latest{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}" class="control-chip {% if request.GET.sort == 'latest' or not request.GET.sort %}active{% endif %}">Latest</a>
+                
+                <a href="?sort=oldest{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}" class="control-chip {% if request.GET.sort == 'oldest' %}active{% endif %}">Oldest</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="tasks-grid-layout">
+        {% for task in tasks %}
+        <div class="task-item-card">
+            <div class="task-details-pane">
+                <h3 class="task-title-heading">{{ task.title }}</h3>
+                <div class="task-meta-row">
+                    <span class="status-badge status-{{ task.status }}">{{ task.status }}</span>
+                    <span>📅 {{ task.created_at|date:"M d, Y" }}</span>
+                    {% if task.due_date %}
+                    <span>⏳ Due: {{ task.due_date|date:"M d, Y" }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="action-controls-cluster">
+                <form action="{% url 'task:status' task.id %}" method="post" style="display:inline; margin: 0;">
+                    {% csrf_token %}
+                    {% if task.status == "pending" %}
+                    <button type="submit" class="btn-action-core">Complete</button> 
+                    {% endif %}
+                </form>
+
+                <a href="{% url 'task:update' task.id %}" class="btn-action-outline">Edit</a>
+
+                <form action="{% url 'task:delete' task.id %}" method="post" style="display:inline; margin: 0;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-action-outline btn-action-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <div style="grid-column: span 2; text-align: center; padding: 4rem 0; color: var(--text-muted);">
+            <p>No workspace tasks matching criteria found.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <div class="pagination-nav-container">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="pagination-link">&larr;</a>
+        {% else %}
+            <span class="pagination-static" style="opacity: 0.4;">&larr;</span>
+        {% endif %}
+
+        {% if page_obj.number > 3 %}
+            <a href="?page=1{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="pagination-link">1</a>
+            {% if page_obj.number > 4 %}
+                <span class="pagination-static pagination-ellipsis">...</span>
+            {% endif %}
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                {% if num == page_obj.number %}
+                    <span class="pagination-static current-page-node">{{ num }}</span>
+                {% else %}
+                    <a href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="pagination-link">{{ num }}</a>
+                {% endif %}
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.number < page_obj.paginator.num_pages|add:"-2" %}
+            {% if page_obj.number < page_obj.paginator.num_pages|add:"-3" %}
+                <span class="pagination-static pagination-ellipsis">...</span>
+            {% endif %}
+            <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="pagination-link">{{ page_obj.paginator.num_pages }}</a>
+        {% endif %}
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.filter %}&filter={{ request.GET.filter }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}" class="pagination-link">&rarr;</a>
+        {% else %}
+            <span class="pagination-static" style="opacity: 0.4;">&rarr;</span>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}
